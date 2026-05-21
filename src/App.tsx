@@ -25,7 +25,9 @@ function App() {
 
   const [cartProducts, setCartProducts] = useState<Product[]>([]);
 
-  
+  const apiBaseURL= import.meta.env.VITE_API_BASE_URL;
+  const imageUrl=`${apiBaseURL}/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80`;
+
 
   const productApiUrl = import.meta.env.VITE_PRODUCTS_API_URL;
   const { data, loading, error } = useFetch<ProductsAPIResponse>(productApiUrl);
@@ -77,6 +79,7 @@ function App() {
     <>
       <BrowserRouter>
       
+   <img src={imageUrl} alt= "IT KURS" style={{width: '100%',maxHeight:'350px', objectFit:'cover'}}/>
         <Routes>
           <Route element={<NavBar cartNum={cartNum} />}>
             <Route
